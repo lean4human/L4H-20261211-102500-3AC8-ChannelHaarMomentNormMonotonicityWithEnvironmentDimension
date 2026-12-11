@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The order is weak, so equal environment dimensions are included. The positivity assumptions retain one-dimensional environments, order one and a single concatenation.",
+      "clause": "positive-parameters-and-order",
+      "conclusion": "For every admissible pair of environment dimensions, the inequality below compares moment powers at the unchanged system dimension, order and count.",
+      "definitions": "The variable d is the dimension of the system, t is the tensor order, k counts compositions, and e and its primed version are the two dimensions of the traced-out environment.",
+      "dependencies": "Natural numbers, their ordinary order and the positive dimensions needed for the finite environment index zero are supplied by the frozen Mathlib import.",
+      "hypotheses": "Lean requires strict positivity of all five parameters and the weak order from the first environment dimension to the second, exactly as in the manuscript.",
+      "nonvacuity": "For example, choose system dimension two, order two, count one and environment dimensions one and two. Every positivity and order condition then holds.",
+      "quantifiers": "The five parameters are universally quantified natural numbers. Every positivity premise restricts its respective parameter, and both sides use the same system dimension, order and concatenation count.",
+      "scope_and_credit": "The quantification concerns the environment comparison in the prose of Conjecture One by Duschenes, García-Martín, Holmes and Cerezo at page thirty-two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With a one-dimensional environment the partial trace sum has one term, so the channel is conjugation by the unitary on the system.",
+      "clause": "stinespring-channel",
+      "conclusion": "For each copy the inner finite sum is the channel entry from the input matrix unit to the output matrix unit, obtained from the Stinespring expression in the manuscript.",
+      "definitions": "The two input environment coordinates are zero, which represents the rank-one pure input. The scalar star conjugates the second entry of the joint unitary. The common output environment index is summed to take the partial trace.",
+      "dependencies": "This is the entrywise expansion of the channel in Equation Thirty-five on page five, and agrees with the partial trace of the pure-environment twirl in Definition Four on page twenty-five.",
+      "hypotheses": "The environment dimension is positive, so the zero index exists. Haar invariance permits the coordinate-zero pure state choice for every positive environment dimension.",
+      "nonvacuity": "The unitary group contains the identity, which induces the identity system channel for the coordinate-zero input at every positive environment dimension.",
+      "quantifiers": "Every joint unitary in the indicated Haar integral acts at the chosen system and environment dimensions. Every row and column corresponds to a pair of system basis indices in each copy.",
+      "scope_and_credit": "The original authors’ channel-Haar family is parameterized by environment dimension. Its special Lebesgue ensemble value is not imposed on the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one there is one channel factor. At positive orders beyond the system dimension the matrix-unit definition still uses the complete operator space.",
+      "clause": "tensor-moment-and-haar-probability",
+      "conclusion": "Averaging the tensor power yields one moment superoperator on the full system matrix space, with entries given by the displayed matrix-valued integral.",
+      "definitions": "An ordered tuple of system basis labels indexes a basis vector of the tensor power, and a pair of such tuples indexes a matrix unit. Tensor product entries multiply in these coordinates.",
+      "dependencies": "Equations Eight and Nine on page three and Equation Thirty-six on page five specify the twirl and the moment. The target uses the group and Haar measure from Mathlib.",
+      "hypotheses": "The same joint unitary occurs in every factor of the product. The Haar measure is normalized by using the whole compact unitary group as its normalizing set.",
+      "nonvacuity": "The unitary group is nonempty and compact as a closed bounded set of unitary matrices with finite index types. The entry integrands are continuous finite sums and products, so the probability averages are well defined mathematically.",
+      "quantifiers": "For any positive moment order, a single joint unitary is integrated over and the product extends over every tensor factor in the finite order index.",
+      "scope_and_credit": "This is the channel ensemble moment of the four original authors. No truncation of tensor powers or restriction of order by system dimension appears in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One concatenation returns the single moment. If a zero count were admitted, the zero powers would be the same identity matrix on the shared system operator space.",
+      "clause": "independent-concatenation",
+      "conclusion": "Independence factors the expected product of the stage matrices into a product of their expectations, yielding one moment matrix raised to the chosen count.",
+      "definitions": "Composing linear superoperators is matrix multiplication in the common matrix-unit basis. The powers starting from a single-stage moment therefore encode the concatenated moment.",
+      "dependencies": "Equation Eleven on page three gives the power convention for independent concatenations. Matrix powers use the finite square matrix algebra on the common system indices.",
+      "hypotheses": "Channel draws are independent and identically distributed across composition stages. Within a stage, the factors in the tensor power share its draw.",
+      "nonvacuity": "Every positive count of independent draws from the compact group gives a legitimate composite. The count may exceed one while the other parameters stay fixed.",
+      "quantifiers": "The positive concatenation count can be chosen arbitrarily and the same exponent is used in the powers for both environment dimensions.",
+      "scope_and_credit": "The authors use independent draws at each stage. The statement here holds the count fixed and compares environments, while their other clause varies the count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries contribute zero and the double sum still defines the norm in a one-dimensional system. Squared norms are always nonnegative.",
+      "clause": "hilbert-schmidt-square",
+      "conclusion": "The real output of the target’s squared norm is exactly this double sum, with each summand the square of the modulus of the corresponding complex matrix entry.",
+      "definitions": "The square of the Hilbert–Schmidt norm is the trace of the adjoint times the operator and equals the sum of the squares of the moduli of its entries in an orthonormal basis.",
+      "dependencies": "The norm convention is stated on page three and the comparison in the appendix is written for squared norms. Complex.normSq supplies the exact scalar quantity.",
+      "hypotheses": "The system matrix units are orthonormal for the Hilbert–Schmidt inner product. Both moments act on the same such space and use the same normalization.",
+      "nonvacuity": "A matrix unit of the superoperator space has a single entry of modulus one, so the squared-entry formula is the ordinary nontrivial Hilbert–Schmidt norm.",
+      "quantifiers": "For any superoperator on the finite operator space, the defining sum ranges over all matrix-unit rows and columns of its complex matrix.",
+      "scope_and_credit": "The source compares full moment-operator norms in the Hilbert–Schmidt convention. The Lean sum covers every entry, with no division by a dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal environments satisfy the weak inequality as equality. Both the one-dimensional environment endpoint and larger environments stay within the finite-dimensional comparison.",
+      "clause": "environment-monotonicity-prose-direction",
+      "conclusion": "The larger environment norm squared is at most the smaller environment norm squared, matching non-increase in the prose and the direction in the figure caption.",
+      "definitions": "Each side is the squared Hilbert–Schmidt norm of the same order and count, evaluated at its respective environment dimension using the pure-input channel average.",
+      "dependencies": "The claimed inequality uses the stated finite matrix powers and squared norm over the defined moments. The asymptotic bounds in Theorem Twelve and Corollary One do not provide this paired comparison.",
+      "hypotheses": "The second environment is at least as large as the first, with both positive. Neither a large-dimension limit nor a relation between order and dimension is assumed.",
+      "nonvacuity": "Distinct positive environment choices use different joint unitary groups and hence give an actual comparison. The question applies beyond the parameters plotted in Figure Ten.",
+      "quantifiers": "The final Lean comparison is in scope of all five positive natural parameters, with the environment pair ordered and the other three parameters shared.",
+      "scope_and_credit": "The prose immediately before Equation B ninety-three and the Figure Ten caption belong to the original paper by Duschenes, García-Martín, Holmes and Cerezo. The equation’s printed left inequality reverses the sign. The frozen manuscript states this conflict explicitly.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d91866b5e1092ab6019f8450be316c97df4e54f71b7bdff2283ac5c970737d34",
+  "repository": "lean4human/L4H-20261211-102500-3AC8-ChannelHaarMomentNormMonotonicityWithEnvironmentDimension",
+  "reviewer_operation": "site-review-N7eVZ4M47U50MkhEV29MC_Xn0qw4_ffeCOhtY2DgZ6o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen target includes the complete finite-dimensional environment-dimension comparison in the prose of Appendix B, Conjecture One. It implements the pure-environment channel, the normalized Haar average with a shared draw inside each tensor power, independent concatenation via matrix powers and the full squared Hilbert–Schmidt norm for every positive parameter choice. The manuscript preserves the opposite sign printed in Equation B ninety-three and explains which assertion is registered. The finite-dimensional hierarchy and the comparison of concatenation counts are separately posed and have separate coordinates.",
+  "source_digest": "b1d40de7d879712993ab3227f7281685af0c447d9dedb57bc5d62d878ff559a8",
+  "target_id": "proposition"
+}

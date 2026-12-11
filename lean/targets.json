@@ -24,6 +24,30 @@
           "value": "此猜想研究在任意有限系统维数、矩阶数和固定拼接次数下，增大 Stinespring 环境维数是否使 Haar 随机信道系综矩算子的范数单调不增。它涉及这类参考信道系综关于环境维数的范数比较。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal environment dimensions give equality, the one-dimensional environment belongs to the domain, and the system dimension and order may also be one. Zero dimensions and zero orders are outside the registered scope. Allowing zero concatenations adds only equality of the same identity operator.",
+        "correspondence": {
+          "conclusion": "The squared Hilbert–Schmidt norm of the power for the larger environment is at most that for the smaller environment. Squaring preserves order for nonnegative norms.",
+          "correspondence": "The zero environment input indices select the same pure coordinate state in each dimension. Summation over coincident output environment indices takes the partial trace. The product is inside the normalized Haar integral, and matrix powers followed by squared-entry sums give the two quantities in the claimed order.",
+          "definitions": "Pages three and five define the moment and its powers, the Hilbert–Schmidt norm convention and the pure-environment Stinespring channel. Definition Four in Appendix B gives the same joint Haar average with the environment traced out. The target expresses their matrix entries in orthonormal matrix units.",
+          "hypotheses": "All five integer parameters are positive. In every comparison the system dimension, tensor order and concatenation count are held fixed, and the second environment dimension is at least the first. The same draw is used within each tensor power and a fresh independent draw at each stage.",
+          "reviewer": "site-review-N7eVZ4M47U50MkhEV29MC_Xn0qw4_ffeCOhtY2DgZ6o",
+          "scope": "The target covers the independent environment-dimension clause in the authors’ prose. It includes finite dimensions at arbitrary positive order and count. The separate concatenation comparison and the Haar and depolarizing hierarchy have their own statements.",
+          "source_statement": "The environment clause in the prose of Appendix B, Conjecture One on page thirty-two asks for a non-increasing norm as environment dimension grows. The caption of Figure Ten on page thirty-three echoes it. The printed left-hand comparison in the nearby equation has the reverse sign."
+        },
+        "dependencies": "The frozen file imports Mathlib and expresses the proposition directly using complex matrices, finite sums and products, and the Haar integral on the indicated compact unitary group. Admission checks of the pinned Lean elaboration and instances remain on the server and topic CI.",
+        "domains": "The system space is complex of dimension d, and the comparison uses two complex environment spaces. Each moment matrix acts on the operator space of the same t-copy system, whose matrix unit indices are pairs of t-tuples of system indices.",
+        "evidence": {
+          "audit_sha256": "73afa5d032166d26a8cfee322fa8afc9c552c9320f508af3e410d28b38a19156",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d91866b5e1092ab6019f8450be316c97df4e54f71b7bdff2283ac5c970737d34"
+        },
+        "nonvacuity": "The premises allow distinct environments, for instance system dimension two, order two, one concatenation and environment dimensions one and two. The two sides are defined by Haar averages on different compact unitary groups.",
+        "preparer": "site-publication-84188302eaf5ad284de052e1d9cd48f7d57d9be1",
+        "reviewer": "site-review-N7eVZ4M47U50MkhEV29MC_Xn0qw4_ffeCOhtY2DgZ6o",
+        "source_sha256": "b1d40de7d879712993ab3227f7281685af0c447d9dedb57bc5d62d878ff559a8",
+        "target_digest": "1c1b8c95797e67c7e528fc43a656516cfa646399da79c9e3b916c17d7a81bc55"
+      },
       "source": {
         "authors": [
           "Matthew Duschenes",
@@ -37,7 +61,7 @@
         "revision": "84188302eaf5ad284de052e1d9cd48f7d57d9be1",
         "sha256": "b1d40de7d879712993ab3227f7281685af0c447d9dedb57bc5d62d878ff559a8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1c1b8c95797e67c7e528fc43a656516cfa646399da79c9e3b916c17d7a81bc55"
     }
   }
