@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All system dimensions, environment dimensions, moment orders and concatenation counts in the assertion are arbitrary positive integers. In each comparison $d,t,k$ are held fixed, with $1\\le e\\le e'$.",
+      "id": "positive-parameters-and-order",
+      "lean_fragment": "  ∀ (d t k e e' : ℕ), 0 < d → 0 < t → 0 < k →\n    ∀ (he : 0 < e) (he' : 0 < e'), e ≤ e' →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive integers $d,e,t,k$, let the system and environment be $\\mathbb C^d$ and $\\mathbb C^e$. Fix a pure environment state $\\nu_e=|0\\rangle\\langle0|$ and draw $U$ from the normalized Haar probability measure $\\mu_{de}$ on the unitary group $\\mathrm U(de)$. Define the channel on system matrices by\n\n$$\\Phi_U(X)=\\operatorname{Tr}_{E}\\!\\left[U(X\\otimes\\nu_e)U^\\dagger\\right].$$",
+      "id": "stinespring-channel",
+      "lean_fragment": "        fun r c => ∫ U : Matrix.unitaryGroup (Fin d × Fin n) ℂ,\n          (∏ s : Fin t, ∑ a : Fin n,\n            U.val (r.1 s, a) (c.1 s, ⟨0, hn⟩) *\n              star (U.val (r.2 s, a) (c.2 s, ⟨0, hn⟩)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Haar measure is normalized to total mass one.",
+      "id": "normalized-haar-measure",
+      "lean_fragment": "        letI : CompactSpace (Matrix.unitaryGroup (Fin d × Fin n) ℂ) :=\n          cHaarUnitaryCompactSpace\n        letI : MeasurableSpace (Matrix.unitaryGroup (Fin d × Fin n) ℂ) := borel _\n        letI : BorelSpace (Matrix.unitaryGroup (Fin d × Fin n) ℂ) := ⟨rfl⟩\n        fun r c => ∫ U : Matrix.unitaryGroup (Fin d × Fin n) ℂ,\n          (∏ s : Fin t, ∑ a : Fin n,\n            U.val (r.1 s, a) (c.1 s, ⟨0, hn⟩) *\n              star (U.val (r.2 s, a) (c.2 s, ⟨0, hn⟩)))\n            ∂(Measure.haarMeasure ⊤)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The order-$t$ channel-Haar moment operator is the linear operator on matrices on $(\\mathbb C^d)^{\\otimes t}$ given by\n\n$$M_{d,e,t}=\\int_{\\mathrm U(de)}\\Phi_U^{\\otimes t}\\,d\\mu_{de}(U).$$",
+      "id": "single-draw-tensor-moment",
+      "lean_fragment": "      let momentOp (n : ℕ) (hn : 0 < n) :\n          Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n            ((Fin t → Fin d) × (Fin t → Fin d)) ℂ :=\n        letI : CompactSpace (Matrix.unitaryGroup (Fin d × Fin n) ℂ) :=\n          cHaarUnitaryCompactSpace\n        letI : MeasurableSpace (Matrix.unitaryGroup (Fin d × Fin n) ℂ) := borel _\n        letI : BorelSpace (Matrix.unitaryGroup (Fin d × Fin n) ℂ) := ⟨rfl⟩\n        fun r c => ∫ U : Matrix.unitaryGroup (Fin d × Fin n) ℂ,\n          (∏ s : Fin t, ∑ a : Fin n,\n            U.val (r.1 s, a) (c.1 s, ⟨0, hn⟩) *\n              star (U.val (r.2 s, a) (c.2 s, ⟨0, hn⟩)))\n            ∂(Measure.haarMeasure ⊤)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k$ independently sampled channels composed in sequence, the moment operator is the matrix power $M_{d,e,t}^{k}$.",
+      "id": "independent-concatenation",
+      "lean_fragment": "      hsNormSq ((momentOp e' he') ^ k) ≤ hsNormSq ((momentOp e he) ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equip the space of system matrices on $t$ copies with the Hilbert–Schmidt inner product. For an operator $A$ on that space, put $\\|A\\|_{\\mathrm{HS}}^2=\\operatorname{Tr}(A^\\dagger A)$, equivalently the sum of the squared absolute values of the entries of $A$ in the orthonormal matrix-unit basis.",
+      "id": "hilbert-schmidt-square",
+      "lean_fragment": "      let hsNormSq\n          (M : Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n            ((Fin t → Fin d) × (Fin t → Fin d)) ℂ) : ℝ :=\n        ∑ r, ∑ c, Complex.normSq (M r c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true for every choice of positive integers $d,t,k,e,e'$ with $e'\\ge e$ that\n\n$$\\|M_{d,e',t}^{k}\\|_{\\mathrm{HS}}^2\\le \\|M_{d,e,t}^{k}\\|_{\\mathrm{HS}}^2?$$\n\nThis question follows the explicit wording of Conjecture One on page thirty-two, which says the norm is monotonically non-increasing with environment dimension. The caption of Figure Ten on page thirty-three also describes decay with environment dimension. The left-hand inequality printed in Equation B ninety-three instead reads $\\|M_{d,e',t}^k\\|_{\\mathrm{HS}}^2\\ge\\|M_{d,e,t}^k\\|_{\\mathrm{HS}}^2$ for $e'\\ge e$. The source therefore contains a directional inconsistency. The question above records the non-increasing assertion stated in the prose.",
+      "id": "environment-monotonicity-prose-direction",
+      "lean_fragment": "      hsNormSq ((momentOp e' he') ^ k) ≤ hsNormSq ((momentOp e he) ^ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0c77c6eb26bbd3cc141e79323dff790239341e29",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses the channel in the matrix unit basis, averages the tensor power from a single Haar draw, and compares the norms after the same number of compositions at two positive environment dimensions.",
+      "credit": "Matthew Duschenes, Diego García-Martín, Zoë Holmes and M. Cerezo pose the environment comparison in the prose of Conjecture One. Figure Ten describes the same direction for its examples. The printed left inequality in Equation B ninety-three reverses that direction. The Trureturing refutation addresses the separate concatenation comparison.",
+      "motivation": "Varying the Stinespring environment dimension changes the ensemble of channels induced by Haar distributed unitary matrices. The authors ask whether, at every fixed finite system dimension, moment order and positive composition count, this change can only decrease or preserve the squared Hilbert–Schmidt norm.",
+      "statement": "For positive integers $d,e,t,k$, let the system and environment be $\\mathbb C^d$ and $\\mathbb C^e$. Fix a pure environment state $\\nu_e=|0\\rangle\\langle0|$ and draw $U$ from the normalized Haar probability measure $\\mu_{de}$ on the unitary group $\\mathrm U(de)$. Define the channel on system matrices by\n\n$$\\Phi_U(X)=\\operatorname{Tr}_{E}\\!\\left[U(X\\otimes\\nu_e)U^\\dagger\\right].$$\n\nThe order-$t$ channel-Haar moment operator is the linear operator on matrices on $(\\mathbb C^d)^{\\otimes t}$ given by\n\n$$M_{d,e,t}=\\int_{\\mathrm U(de)}\\Phi_U^{\\otimes t}\\,d\\mu_{de}(U).$$\n\nFor $k$ independently sampled channels composed in sequence, the moment operator is the matrix power $M_{d,e,t}^{k}$. Equip the space of system matrices on $t$ copies with the Hilbert–Schmidt inner product. For an operator $A$ on that space, put $\\|A\\|_{\\mathrm{HS}}^2=\\operatorname{Tr}(A^\\dagger A)$, equivalently the sum of the squared absolute values of the entries of $A$ in the orthonormal matrix-unit basis.\n\nIs it true for every choice of positive integers $d,t,k,e,e'$ with $e'\\ge e$ that\n\n$$\\|M_{d,e',t}^{k}\\|_{\\mathrm{HS}}^2\\le \\|M_{d,e,t}^{k}\\|_{\\mathrm{HS}}^2?$$\n\nThis question follows the explicit wording of Conjecture One on page thirty-two, which says the norm is monotonically non-increasing with environment dimension. The caption of Figure Ten on page thirty-three also describes decay with environment dimension. The left-hand inequality printed in Equation B ninety-three instead reads $\\|M_{d,e',t}^k\\|_{\\mathrm{HS}}^2\\ge\\|M_{d,e,t}^k\\|_{\\mathrm{HS}}^2$ for $e'\\ge e$. The source therefore contains a directional inconsistency. The question above records the non-increasing assertion stated in the prose.",
+      "title": "Channel-Haar moment norm monotonicity with environment dimension"
+    },
+    "zh": {
+      "contribution": "Lean 在矩阵单位基下用归一化的 Haar 积分定义各环境维数的矩算子，并比较两个有序环境维数在相同幂次下的希尔伯特–施密特范数平方。",
+      "credit": "Matthew Duschenes、Diego García-Martín、Zoë Holmes 与 M. Cerezo 在猜想一正文提出环境维数单调不增的猜想。图十图注描述了数值例中相同的衰减方向。公式 B 九十三左侧的不等号印成反向。Trureturing 的既有否证对应独立提出的拼接次数比较。",
+      "motivation": "改变 Stinespring 环境维数会改变由 Haar 随机酉矩阵诱导的信道系综。原作者问，在每组有限系统维数、矩阶数和固定正拼接次数下，增大环境维数是否使矩算子幂的希尔伯特–施密特范数平方单调不增。",
+      "statement": "给定正整数 $d,e,t,k$，系统与环境的希尔伯特空间分别为 $\\mathbb C^d$ 与 $\\mathbb C^e$。固定环境纯态 $\\nu_e=|0\\rangle\\langle0|$，按照酉群 $\\mathrm U(de)$ 上归一化的 Haar 概率测度 $\\mu_{de}$ 抽取酉矩阵 $U$，定义作用于系统矩阵的信道\n\n$$\\Phi_U(X)=\\operatorname{Tr}_{E}\\!\\left[U(X\\otimes\\nu_e)U^\\dagger\\right].$$\n\ncHaar 系综的 $t$ 阶矩算子是作用于 $(\\mathbb C^d)^{\\otimes t}$ 上矩阵的线性算子\n\n$$M_{d,e,t}=\\int_{\\mathrm U(de)}\\Phi_U^{\\otimes t}\\,d\\mu_{de}(U).$$\n\n将独立抽取的 $k$ 个信道依次拼接，所得矩算子为矩阵幂 $M_{d,e,t}^{k}$。在系统的 $t$ 重张量空间的矩阵空间上使用希尔伯特–施密特内积。对该矩阵空间上的算子 $A$，记 $\\|A\\|_{\\mathrm{HS}}^2=\\operatorname{Tr}(A^\\dagger A)$，即在正交归一的矩阵单位基下算子各矩阵元的绝对值平方之和。\n\n是否对任意满足 $e'\\ge e$ 的正整数 $d,t,k,e,e'$，均有\n\n$$\\|M_{d,e',t}^{k}\\|_{\\mathrm{HS}}^2\\le \\|M_{d,e,t}^{k}\\|_{\\mathrm{HS}}^2?$$\n\n此问取自原文第三十二页猜想一的明确文字描述，其中称范数随环境维数单调不增。第三十三页图十的图注也描述了随环境维数的单调衰减。公式 B 九十三左侧印出的不等式却是 $e'\\ge e$ 时 $\\|M_{d,e',t}^k\\|_{\\mathrm{HS}}^2\\ge\\|M_{d,e,t}^k\\|_{\\mathrm{HS}}^2$。原文存在方向冲突，本题登记正文明确提出的单调不增命题。",
+      "title": "cHaar 矩算子范数关于环境维数的单调性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-102500-3AC8-ChannelHaarMomentNormMonotonicityWithEnvironmentDimension",
+  "review_scope": {
+    "boundary_cases": "Equal environment dimensions give equality, the one-dimensional environment belongs to the domain, and the system dimension and order may also be one. Zero dimensions and zero orders are outside the registered scope. Allowing zero concatenations adds only equality of the same identity operator.",
+    "correspondence": {
+      "conclusion": "The squared Hilbert–Schmidt norm of the power for the larger environment is at most that for the smaller environment. Squaring preserves order for nonnegative norms.",
+      "correspondence": "The zero environment input indices select the same pure coordinate state in each dimension. Summation over coincident output environment indices takes the partial trace. The product is inside the normalized Haar integral, and matrix powers followed by squared-entry sums give the two quantities in the claimed order.",
+      "definitions": "Page three defines the order moment by averaging the tensor power of one channel draw and represents independent compositions by powers. Page five gives the pure Stinespring channel and the cHaar ensemble. Appendix B, Definition Four on page twenty-five, expresses the joint Haar twirl with the environment traced out.",
+      "hypotheses": "All five integer parameters are positive. In every comparison the system dimension, tensor order and concatenation count are held fixed, and the second environment dimension is at least the first. The same draw is used within each tensor power and a fresh independent draw at each stage.",
+      "reviewer": "site-review-dJiWMnoK_RSDJXxEYzoVxJjTUxRY7TAsw1kCq_XQG7s",
+      "scope": "The target covers the independent environment-dimension clause in the authors’ prose. It includes finite dimensions at arbitrary positive order and count. The separate concatenation comparison and the Haar and depolarizing hierarchy have their own statements.",
+      "source_statement": "The prose of Appendix B, Conjecture One on page thirty-two asks for a non-increasing norm as environment dimension grows. The caption of Figure Ten on page thirty-three gives the same direction for the plotted parameters. The printed left-hand comparison of Equation B ninety-three reverses the direction."
+    },
+    "dependencies": "The target uses Mathlib finite complex matrices, the elementwise norm bound for unitary matrices, compactness of closed bounded sets in the matrix space, and Haar measure on the compact group with its Borel measurable structure. The pinned elaboration is checked by the service and topic repository CI.",
+    "domains": "The system space is complex of dimension d, and the comparison uses two complex environment spaces. Each moment matrix acts on the operator space of the same t-copy system, whose matrix unit indices are pairs of t-tuples of system indices.",
+    "nonvacuity": "The premises allow distinct environments, for instance system dimension two, order two, one concatenation and environment dimensions one and two. The two sides are defined by Haar averages on different compact unitary groups.",
+    "preparer": "site-publication-0c77c6eb26bbd3cc141e79323dff790239341e29",
+    "reviewer": "site-review-dJiWMnoK_RSDJXxEYzoVxJjTUxRY7TAsw1kCq_XQG7s",
+    "source_sha256": "cc8e66144b6bbc3ddcb92e82efbffc80052625512c2df9d018535e966483f4b3",
+    "target_digest": "0e4cc6dc2db6d48412274f03b3cfd1490da1d379fd2d2bb4e38279986e874841"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthew Duschenes",
+      "Diego García-Martín",
+      "Zoë Holmes",
+      "M. Cerezo"
+    ],
+    "locator": "Appendix B, Conjecture One, page thirty-two, environment dimension clause in the prose immediately before Equation B ninety-three. Figure Ten caption, page thirty-three. See also the moment operator definitions on pages three, five and twenty-five.",
+    "path": "README.md",
+    "prior_credit": "The four authors explicitly conjectured that the norm is monotonically non-increasing with environment dimension. Figure Ten reports the same direction. The left-hand inequality in the displayed Equation B ninety-three has the reverse sign. This registration follows the prose assertion. The supplied fixed team refutation concerns a change of concatenation count at a fixed environment dimension.",
+    "revision": "0c77c6eb26bbd3cc141e79323dff790239341e29",
+    "sha256": "cc8e66144b6bbc3ddcb92e82efbffc80052625512c2df9d018535e966483f4b3"
+  },
+  "source_digest": "cc8e66144b6bbc3ddcb92e82efbffc80052625512c2df9d018535e966483f4b3",
+  "sources": {
+    "README.md": {
+      "sha256": "cc8e66144b6bbc3ddcb92e82efbffc80052625512c2df9d018535e966483f4b3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix MeasureTheory TopologicalSpace\nopen scoped BigOperators Matrix.Norms.Elementwise\n\nprivate theorem cHaarUnitaryCompactSpace {n : Type*} [Fintype n] [DecidableEq n] :\n    CompactSpace (Matrix.unitaryGroup n ℂ) := by\n  apply isCompact_iff_compactSpace.mp\n  apply Metric.isCompact_of_isClosed_isBounded\n  · exact isClosed_unitary (R := Matrix n n ℂ)\n  · apply (Metric.isBounded_closedBall (x := (0 : Matrix n n ℂ)) (r := 1)).subset\n    intro U hU\n    simp only [Metric.mem_closedBall, dist_zero_right]\n    rw [Matrix.norm_le_iff (by norm_num : (0 : ℝ) ≤ 1)]\n    exact entry_norm_bound_of_unitary hU\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d t k e e' : ℕ), 0 < d → 0 < t → 0 < k →\n    ∀ (he : 0 < e) (he' : 0 < e'), e ≤ e' →\n      let momentOp (n : ℕ) (hn : 0 < n) :\n          Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n            ((Fin t → Fin d) × (Fin t → Fin d)) ℂ :=\n        letI : CompactSpace (Matrix.unitaryGroup (Fin d × Fin n) ℂ) :=\n          cHaarUnitaryCompactSpace\n        letI : MeasurableSpace (Matrix.unitaryGroup (Fin d × Fin n) ℂ) := borel _\n        letI : BorelSpace (Matrix.unitaryGroup (Fin d × Fin n) ℂ) := ⟨rfl⟩\n        fun r c => ∫ U : Matrix.unitaryGroup (Fin d × Fin n) ℂ,\n          (∏ s : Fin t, ∑ a : Fin n,\n            U.val (r.1 s, a) (c.1 s, ⟨0, hn⟩) *\n              star (U.val (r.2 s, a) (c.2 s, ⟨0, hn⟩)))\n            ∂(Measure.haarMeasure ⊤)\n      let hsNormSq\n          (M : Matrix ((Fin t → Fin d) × (Fin t → Fin d))\n            ((Fin t → Fin d) × (Fin t → Fin d)) ℂ) : ℝ :=\n        ∑ r, ∑ c, Complex.normSq (M r c)\n      hsNormSq ((momentOp e' he') ^ k) ≤ hsNormSq ((momentOp e he) ^ k)\n",
+    "state": "preparing",
+    "target_digest": "0e4cc6dc2db6d48412274f03b3cfd1490da1d379fd2d2bb4e38279986e874841"
+  },
+  "target_id": "proposition"
+}
