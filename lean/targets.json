@@ -34,11 +34,11 @@
         "locator": "Appendix B, Conjecture One, page thirty-two, environment dimension clause in the prose immediately before Equation B ninety-three. Figure Ten caption, page thirty-three. See also the moment operator definitions on pages three, five and twenty-five.",
         "path": "README.md",
         "prior_credit": "The four authors explicitly conjectured that the norm is monotonically non-increasing with environment dimension. Figure Ten reports the same direction. The left-hand inequality in the displayed Equation B ninety-three has the reverse sign. This registration follows the prose assertion. The supplied fixed team refutation concerns a change of concatenation count at a fixed environment dimension.",
-        "revision": "84188302eaf5ad284de052e1d9cd48f7d57d9be1",
-        "sha256": "b1d40de7d879712993ab3227f7281685af0c447d9dedb57bc5d62d878ff559a8"
+        "revision": "0c77c6eb26bbd3cc141e79323dff790239341e29",
+        "sha256": "cc8e66144b6bbc3ddcb92e82efbffc80052625512c2df9d018535e966483f4b3"
       },
       "state": "preparing",
-      "target_digest": "1c1b8c95797e67c7e528fc43a656516cfa646399da79c9e3b916c17d7a81bc55"
+      "target_digest": "0e4cc6dc2db6d48412274f03b3cfd1490da1d379fd2d2bb4e38279986e874841"
     }
   }
 }
